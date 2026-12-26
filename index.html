@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dragon Battle">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Dragon Battle — Card Arena</title>
+  <style>
+    :root{color-scheme:dark;--bg:#070a13;--panel:#101727;--panel2:#172238;--line:#293958;--gold:#ffca45;--violet:#a56cff;--blue:#36c9ff;--muted:#9baac5;--white:#f5f7ff;--green:#57e6a1;--red:#ff667f}
+    *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -8%,#21345e 0,#0b1020 42%,#060912 82%);color:var(--white);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    header{padding:calc(12px + env(safe-area-inset-top)) 15px 11px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #6c8bc533;background:#080d19eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(18px)}
+    .brand{font-weight:1000;letter-spacing:1.6px;font-size:15px;text-shadow:0 0 14px #37bfff77}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2.5px;margin-top:3px}.wallet{color:var(--gold);font-weight:900;font-size:12px}
+    main{max-width:760px;margin:auto;padding:14px 13px 104px}.hero{padding:18px;border:1px solid #3972a877;border-radius:20px;background:linear-gradient(135deg,#162b4cdd,#11152b 55%,#261442dd);margin-bottom:13px;box-shadow:0 10px 35px #0008,inset 0 0 28px #387dff13;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:190px;height:190px;right:-68px;top:-62px;border-radius:50%;border:1px solid #62caff44;box-shadow:0 0 0 15px #62caff0a,0 0 0 34px #62caff08,0 0 50px #4c9dff33;pointer-events:none}
+    .eyebrow{font-size:9px;letter-spacing:2px;color:var(--blue);font-weight:950;text-shadow:0 0 12px #36c9ff55}.hero h1{font-size:26px;line-height:1.05;margin:7px 0;text-shadow:0 0 18px #3baaff66}.sub{color:var(--muted);line-height:1.45;font-size:12px}.hero-art{display:flex;align-items:center;justify-content:center;gap:4px;margin:12px 0 7px;min-height:100px}.hero-art img{width:29%;max-width:108px;aspect-ratio:1;object-fit:cover;border-radius:18px;border:1px solid #63caff88;box-shadow:0 0 22px #358bff55}.hero-art img:nth-child(2){width:35%;max-width:125px;border-color:#ffca45aa;box-shadow:0 0 26px #ffae3566}
+    .section{display:none}.section.active{display:block}.panel{background:linear-gradient(145deg,#131e32f5,#0d1424f5);border:1px solid var(--line);border-radius:16px;padding:13px;margin:11px 0;box-shadow:0 8px 25px #0004}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted);line-height:1.4}
+    h1{font-size:23px;margin:3px 0 5px}h2{font-size:16px;margin:0}.btn{border:1px solid #ffdc72;border-radius:12px;padding:11px 14px;background:linear-gradient(135deg,#ffdf71,#ffad24);color:#17101a;font-weight:950;font-size:12px;cursor:pointer;box-shadow:0 4px 18px #ffbd3c35}.btn.secondary{background:linear-gradient(135deg,#1d3153,#151d32);color:var(--white);border:1px solid #4b6a9b;box-shadow:none}.btn:disabled{opacity:.4}
+    .pill{border:1px solid #49648d;border-radius:99px;padding:5px 9px;font-size:10px;color:#c8d8f6;background:#14213a}.tag{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1px}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.card{background:linear-gradient(155deg,#1b3150,#101729 68%);border:1px solid #3c5a85;border-radius:14px;padding:9px 7px;min-height:140px;position:relative;overflow:hidden;box-shadow:inset 0 0 18px #53a9ff0b}.card:after{content:"";position:absolute;width:75px;height:75px;border:1px solid #ffffff0d;border-radius:50%;right:-28px;top:-25px;pointer-events:none}.avatar-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px;border:1px solid #8ccaff66;box-shadow:0 3px 14px #0008;display:block;margin-bottom:7px}.rarity{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);font-weight:950}.card h3{margin:3px 0;font-size:12px;text-shadow:0 0 10px #8acbff33}.card.secret{border-color:#b36cff;box-shadow:inset 0 0 22px #a04cff22,0 0 15px #8e45ff22}.card.legendary{border-color:#ffca45;box-shadow:inset 0 0 22px #ffbd3c16,0 0 13px #ffbd3c16}.card.epic{border-color:#5b9cff}.card.rare{border-color:#45c6b8}.stats{font-size:10px;color:var(--muted)}.card button{margin-top:7px;width:100%;padding:7px 3px;font-size:10px}
+    .nav{position:fixed;bottom:0;left:0;right:0;z-index:7;display:flex;justify-content:space-around;background:#080e1cf2;border-top:1px solid #42618b88;padding:8px 3px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(18px);box-shadow:0 -8px 25px #0008}
+    .nav button{background:none;border:0;color:#8495b5;font-size:9px;display:grid;gap:3px;justify-items:center;min-width:52px}.nav button b{font-size:19px;line-height:20px}.nav button.active{color:var(--gold);text-shadow:0 0 12px #ffc94d88}
+    .battleline{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fighter{background:linear-gradient(145deg,#1b2b48,#101729);border:1px solid #38577f;border-radius:14px;padding:10px;text-align:center;min-width:0}.fighter .avatar-img{width:72px;margin:0 auto 7px;border-radius:16px}.hp{height:8px;border-radius:9px;background:#392337;overflow:hidden;margin:7px 0}.hp span{display:block;height:100%;background:linear-gradient(90deg,#32d98e,#9df4b7);width:100%;box-shadow:0 0 10px #43e89b88}.attacks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.attack{background:linear-gradient(145deg,#1e3152,#121c31);border:1px solid #496a9c;color:white;border-radius:11px;padding:11px 7px;font-size:11px;font-weight:850}.attack small{color:#8edbff;font-weight:600}.attack:disabled{opacity:.3}
+    .notice{background:#251d31;color:#d9c9ff;border:1px solid #654d8b;padding:10px;border-radius:12px;font-size:11px;line-height:1.45;margin-top:11px}.empty{text-align:center;padding:24px;color:var(--muted)}
+    .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.menu-tile{background:linear-gradient(145deg,#1b2e4e,#101728);border:1px solid #3e5e8e;border-radius:14px;padding:15px 10px;text-align:left;color:white;min-height:86px}.menu-tile b{display:block;font-size:14px;margin-bottom:5px}.menu-tile span{font-size:11px;color:var(--muted)}
+    .premium-row{display:flex;align-items:center;gap:10px}.premium-row img{width:54px;height:54px;object-fit:cover;border-radius:13px;border:1px solid #a56cff;box-shadow:0 0 18px #9a5cff44}
+    .modal{display:none;position:fixed;inset:0;z-index:20;background:#02050ddd;backdrop-filter:blur(8px);padding:24px 16px;align-items:center;justify-content:center}.modal.open{display:flex}.modal-box{width:100%;max-width:390px;background:linear-gradient(145deg,#1a2c4a,#0c1222);border:1px solid #5b7ba9;border-radius:20px;padding:18px;box-shadow:0 15px 55px #000b}.modal-box img{width:112px;height:112px;object-fit:cover;border-radius:18px;border:1px solid #ffcf5d;display:block;margin:0 auto 10px}
+    .progress{height:7px;background:#26344c;border-radius:20px;overflow:hidden;margin:7px 0}.progress span{height:100%;display:block;background:linear-gradient(90deg,#37c9ff,#a56cff)}
+    @media(min-width:600px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<header><div class="brand">DRAGON BATTLE<small>CARD ARENA · BÊTA</small></div><div class="wallet">🪙 <span id="coins">1 000</span> Z</div></header>
+<main>
+  <section id="home" class="section active">
+    <div class="hero">
+      <div class="eyebrow">ARÈNE DES GUERRIERS · SAISON TEST</div>
+      <h1>Écris ta légende.</h1>
+      <div class="sub">Collectionne les guerriers, développe ta puissance et impose-toi dans l'arène.</div>
+      <div class="hero-art"><img src="portraits/vegeta.svg" alt="Vegeta"><img src="portraits/goku.svg" alt="Goku"><img src="portraits/piccolo.svg" alt="Piccolo"></div>
+      <div class="row"><span class="pill" id="starterState">NIVEAU 1 · 3 GUERRIERS</span><button class="btn" onclick="show('battle')">JOUER ⚔</button></div><div class="row" style="margin-top:12px"><span class="tiny">✦ SAISON 01 · LES GUERRIERS Z</span><span class="tiny" style="color:#ffca45">ARÈNE DISPONIBLE</span></div>
+    </div>
+    <div class="panel"><div class="row"><h2>Équipe de départ</h2><span class="tag">3 / 3</span></div><div class="cards" id="homeCards" style="margin-top:12px"></div></div>
+    <div class="panel"><div class="row"><b>Progression du joueur</b><b id="xpText" class="tag">0 / 100 XP</b></div><div class="progress"><span id="xpBar" style="width:0%"></span></div><div class="tiny">Gagne de l'expérience à chaque victoire.</div></div>
+    <div class="menu-grid"><button class="menu-tile" onclick="show('collection')"><b>▣ Collection</b><span>Retrouve tes cartes et leurs pouvoirs.</span></button><button class="menu-tile" onclick="show('shop')"><b>✦ Boutique</b><span>Boosters et personnages premium.</span></button></div>
+  </section>
+  <section id="collection" class="section">
+    <div class="row"><div><div class="eyebrow">TES GUERRIERS</div><h1>Collection</h1><div class="sub">Chaque forme possède sa propre carte.</div></div><span class="pill" id="cardCount">3 cartes</span></div>
+    <div class="cards" id="collectionCards" style="margin-top:14px"></div>
+  </section>
+  <section id="battle" class="section">
+    <div class="eyebrow">MODE CAMPAGNE · COMBAT TEST</div><h1>Arène de combat</h1><div class="sub">Choisis ton combattant et maîtrise ta fatigue.</div>
+    <div class="panel"><div class="row"><b>Ton combattant</b><select id="fighterSelect" onchange="selectFighter()" style="background:#172238;color:white;border:1px solid #49648d;padding:8px;border-radius:9px;max-width:55%"></select></div>
+      <div class="battleline" style="margin-top:12px"><div class="fighter"><div id="playerEmoji"><img class="avatar-img" src="portraits/goku.svg" alt="Portrait du combattant"></div><b id="playerName">Goku</b><div class="hp"><span id="playerHp"></span></div><div class="tiny" id="playerHpText">100 / 100 PV</div></div><div class="fighter"><div id="enemyEmoji"><img class="avatar-img" src="portraits/freezer.svg" alt="Portrait de l’adversaire"></div><b id="enemyName">Freezer</b><div class="hp"><span id="enemyHp"></span></div><div class="tiny" id="enemyHpText">100 / 100 PV</div></div></div>
+      <div class="panel" style="margin:12px 0 0;padding:11px"><div class="row"><b>⚡ Fatigue</b><span class="tiny" id="fatigueText">0 / 100</span></div><div class="hp" style="background:#343044"><span id="fatigueBar" style="width:0%;background:linear-gradient(90deg,#ffcf50,#ff7c55)"></span></div><div class="tiny" id="fatigueHint">Chaque attaque augmente la fatigue. Les attaques puissantes en consomment davantage.</div></div>
+      <div class="tiny" id="battleLog" style="margin-top:12px">Le combat est prêt. Choisis une attaque.</div><div class="attacks" id="attacks"></div>
+      <div style="margin-top:9px"><button class="btn secondary" id="restBtn" style="width:100%" onclick="rest()">↻ Se reposer · récupérer 35 fatigue</button></div>
+      <div style="margin-top:9px"><button class="btn secondary" style="width:100%" onclick="newBattle()">Nouveau combat</button></div>
+    </div>
+    <div class="notice">Bêta locale : adversaire simulé sur ton appareil. Le PvP réel nécessitera le serveur et des joueurs connectés.</div>
+  </section>
+  <section id="shop" class="section">
+    <div class="eyebrow">ÉQUIPEMENT & RECRUTEMENT</div><h1>Boutique</h1><div class="sub">Aucun paiement réel dans cette bêta.</div>
+    <div class="panel"><div class="row"><h2>Boosters Zénis</h2><span class="pill">MONNAIE DU JEU</span></div>
+      <div class="row" style="margin-top:15px"><div><b>Booster Découverte</b><div class="tiny">1 personnage aléatoire disponible</div></div><button class="btn" onclick="buyBooster(500)">500 Z</button></div>
+      <div class="row" style="margin-top:15px"><div><b>Booster Élite</b><div class="tiny">1 carte · coût supérieur</div></div><button class="btn" onclick="buyBooster(1500)">1 500 Z</button></div>
+    </div>
+    <div class="panel"><div class="row"><h2>Personnages premium</h2><span class="tag">ACHAT RÉEL PLUS TARD</span></div><p class="tiny">Ces personnages seront exclusivement proposés contre paiement réel dans la version commerciale. Ils ne sont pas obtenables gratuitement.</p>
+      <div class="row premium-row"><img src="portraits/beerus.svg" alt="Beerus"><div style="flex:1"><b>Beerus</b><div class="tiny">Dieu de la destruction · Secrète</div></div><span class="pill">Bientôt</span></div>
+      <div class="row premium-row" style="margin-top:12px"><img src="portraits/whis.svg" alt="Whis"><div style="flex:1"><b>Whis</b><div class="tiny">Ange · Secrète</div></div><span class="pill">Bientôt</span></div>
+    </div>
+    <div class="notice">Les prix, probabilités et achats intégrés ne sont pas actifs dans la bêta.</div>
+  </section>
+  <section id="menu" class="section">
+    <div class="eyebrow">UNIVERS DRAGON BATTLE</div><h1>Menu du joueur</h1><div class="sub">Fonctionnalités en cours de construction et de test.</div>
+    <div class="menu-grid" style="margin-top:14px">
+      <button class="menu-tile" onclick="show('summon')"><b>✧ Invocation</b><span>Découvre de nouveaux guerriers.</span></button>
+      <button class="menu-tile" onclick="show('teams')"><b>♟ Teams / Clan</b><span>Rejoins une équipe de joueurs.</span></button>
+      <button class="menu-tile" onclick="show('ranking')"><b>🏆 Classement</b><span>Compare les scores de démonstration.</span></button>
+      <button class="menu-tile" onclick="show('profile')"><b>◎ Profil</b><span>Consulte ta progression.</span></button>
+    </div>
+  </section>
+  <section id="summon" class="section">
+    <button class="btn secondary" onclick="show('menu')">← Menu</button><div class="eyebrow" style="margin-top:15px">RECRUTEMENT</div><h1>Invocation</h1>
+    <div class="hero" style="text-align:center"><div class="hero-art"><img src="portraits/goku.svg" alt="Goku"><img src="portraits/vegeta.svg" alt="Vegeta"><img src="portraits/freezer.svg" alt="Freezer"></div><h2>Invocation des guerriers</h2><p class="sub">Dépense tes Zénis pour tenter d'obtenir une carte non possédée.</p><button class="btn" onclick="buyBooster(500)">Invoquer · 500 Z</button></div>
+    <div class="notice">Les invocations sont limitées aux personnages non premium dans cette bêta. Les cartes premium restent réservées aux achats réels.</div>
+  </section>
+  <section id="teams" class="section">
+    <button class="btn secondary" onclick="show('menu')">← Menu</button><div class="eyebrow" style="margin-top:15px">COMMUNAUTÉ</div><h1>Teams / Clan</h1>
+    <div class="panel"><div class="row"><b>Créer une équipe</b><span class="pill">Niveau 10 requis</span></div><p class="tiny">La création d'un clan sera débloquée au niveau 10. Tu peux rejoindre une équipe avant ce niveau.</p><input id="teamName" placeholder="Nom de ton équipe" maxlength="20" style="width:100%;padding:12px;border-radius:10px;background:#0b1220;color:white;border:1px solid #49648d"><button class="btn" style="width:100%;margin-top:9px" onclick="createTeam()">Créer mon équipe</button><div id="teamMessage" class="tiny" style="margin-top:9px"></div></div>
+    <div class="panel"><b>Équipes proposées</b><div class="row" style="margin-top:12px"><div><b>Z Fighters</b><div class="tiny">Membres : 18 / 20 · Niveau requis pour créer : 10</div></div><button class="btn secondary" onclick="joinTeam('Z Fighters')">Rejoindre</button></div><div class="row" style="margin-top:12px"><div><b>Saiyan Elite</b><div class="tiny">Membres : 12 / 20</div></div><button class="btn secondary" onclick="joinTeam('Saiyan Elite')">Rejoindre</button></div><div id="joinedTeam" class="tiny" style="margin-top:10px"></div></div>
+  </section>
+  <section id="ranking" class="section">
+    <button class="btn secondary" onclick="show('menu')">← Menu</button><div class="eyebrow" style="margin-top:15px">COMPÉTITION</div><h1>Classement</h1>
+    <div class="panel"><div class="row"><b>Classement bêta</b><span class="pill">DÉMONSTRATION</span></div>
+      <div class="row" style="padding:12px 0;border-bottom:1px solid #293958"><b>🥇 UltraSaiyan</b><span class="tag">3 560 pts</span></div><div class="row" style="padding:12px 0;border-bottom:1px solid #293958"><b>🥈 KameX</b><span class="tag" id="myPoints">0 pts</span></div><div class="row" style="padding:12px 0"><b>🥉 Vegeta-FR</b><span class="tag">3 210 pts</span></div><div class="tiny">Classement fictif pour tester l'écran. Aucun classement en ligne n'est connecté.</div></div>
+  </section>
+  <section id="profile" class="section">
+    <div class="eyebrow">COMPTE DE TEST</div><h1>Profil joueur</h1><div class="panel"><div class="row"><b>Joueur bêta</b><span class="pill" id="profileLevel">Niveau 1</span></div><p class="tiny">Ta progression est sauvegardée localement dans ce navigateur.</p><div class="row"><span>Victoires</span><b id="wins">0</b></div><div class="row" style="margin-top:9px"><span>Cartes obtenues</span><b id="profileCards">3</b></div><div class="row" style="margin-top:9px"><span>Équipe</span><b id="profileTeam">Aucune</b></div></div><button class="btn secondary" style="width:100%" onclick="resetGame()">Réinitialiser la partie de test</button>
+  </section>
+</main>
+<nav class="nav">
+  <button class="active" data-page="home" onclick="show('home')"><b>⌂</b>Accueil</button>
+  <button data-page="collection" onclick="show('collection')"><b>▣</b>Collection</button>
+  <button data-page="battle" onclick="show('battle')"><b>⚔</b>Combat</button>
+  <button data-page="shop" onclick="show('shop')"><b>✦</b>Boutique</button>
+  <button data-page="menu" onclick="show('menu')"><b>☰</b>Menu</button>
+</nav>
+<div class="modal" id="cardModal" onclick="if(event.target===this)closeCard()"><div class="modal-box"><img id="modalPortrait" src="portraits/goku.svg" alt=""><div class="tag" id="modalRarity">ÉPIQUE</div><h2 id="modalName" style="text-align:center;margin:5px 0"></h2><p class="tiny" id="modalStats" style="text-align:center"></p><div id="modalAttacks" class="tiny" style="line-height:1.8"></div><button class="btn secondary" style="width:100%;margin-top:12px" onclick="closeCard()">Fermer</button></div></div>
+<script>
+const roster=[
+ {id:'goku',name:'Son Goku',emoji:'🔥',rarity:'Épique',hp:120,power:24,attacks:[['Kamehameha',28],['Poing du dragon',34],['Salve de ki',20],['Charge Saiyan',25]]},
+ {id:'vegeta',name:'Vegeta',emoji:'⚡',rarity:'Épique',hp:115,power:25,attacks:[['Final Flash',32],['Big Bang Attack',28],['Canon Garric',25],['Frappe royale',22]]},
+ {id:'piccolo',name:'Piccolo',emoji:'🟢',rarity:'Rare',hp:110,power:20,attacks:[['Makankosappo',30],['Grenade infernale',26],['Rayon démoniaque',22],['Coup spécial',18]]},
+ {id:'gohan',name:'Gohan',emoji:'✨',rarity:'Rare',hp:105,power:22,attacks:[['Masenko',26],['Kamehameha',28],['Frappe explosive',24],['Rage',30]]},
+ {id:'freezer',name:'Freezer',emoji:'❄️',rarity:'Légendaire',hp:125,power:27,attacks:[['Death Beam',30],['Boule de la mort',34],['Queue tranchante',20],['Supernova',38]]},
+ {id:'cell',name:'Cell',emoji:'🧬',rarity:'Légendaire',hp:130,power:26,attacks:[['Kamehameha',30],['Absorption',22],['Rayon solaire',26],['Explosion parfaite',36]]},
+ {id:'beerus',name:'Beerus',emoji:'紫',rarity:'Secrète',hp:145,power:32,attacks:[['Boule de destruction',38],['Hakai',42],['Frappe divine',32],['Énergie divine',36]]},
+ {id:'whis',name:'Whis',emoji:'💠',rarity:'Secrète',hp:150,power:34,attacks:[['Sceptre divin',36],['Déplacement instantané',30],['Onde angélique',40],['Technique parfaite',44]]}
+];
+const starterIds=['goku','vegeta','piccolo'];
+let state=load();
+function load(){try{const x=JSON.parse(localStorage.getItem('db_save'));if(x&&x.owned)return x}catch(e){}return {owned:starterIds.slice(),coins:1000,xp:0,level:1,wins:0,selected:'goku'}}
+function save(){localStorage.setItem('db_save',JSON.stringify(state));render()}
+function get(id){return roster.find(c=>c.id===id)}
+function cardHTML(c){const frame=c.rarity==='Secrète'?'secret':c.rarity==='Légendaire'?'legendary':c.rarity==='Épique'?'epic':'rare';return `<div class="card ${frame}" onclick="openCard('${c.id}')"><img class="avatar-img" src="portraits/${c.id}.svg" alt="Portrait de ${c.name}"><div class="rarity">${c.rarity}</div><h3>${c.name}</h3><div class="stats">${c.hp} PV · Puissance ${c.power}</div><button class="btn secondary">Voir la carte</button></div>`}
+function render(){
+ document.getElementById('coins').textContent=state.coins.toLocaleString('fr-FR');
+ document.getElementById('homeCards').innerHTML=state.owned.slice(0,3).map(id=>cardHTML(get(id))).join('');
+ document.getElementById('collectionCards').innerHTML=state.owned.map(id=>cardHTML(get(id))).join('');
+ document.getElementById('cardCount').textContent=state.owned.length+' cartes';
+ document.getElementById('xpText').textContent=state.xp+' / 100 XP';document.getElementById('xpBar').style.width=state.xp+'%';
+ document.getElementById('wins').textContent=state.wins;document.getElementById('profileCards').textContent=state.owned.length;
+ const level=state.level||1;document.getElementById('profileLevel').textContent='Niveau '+level;
+ document.getElementById('starterState').textContent='NIVEAU '+level+' · '+state.owned.length+' GUERRIERS';
+ document.getElementById('myPoints').textContent=((state.wins||0)*250)+' pts';
+ document.getElementById('profileTeam').textContent=state.team||'Aucune';
+ const sel=document.getElementById('fighterSelect');sel.innerHTML=state.owned.map(id=>`<option value="${id}">${get(id).name}</option>`).join('');sel.value=state.selected;
+}
+let pHP=100,eHP=100,enemy=get('freezer'),fatigue=0;
+function fatigueCost(damage){return Math.round(14 + damage*0.55)}
+function selectFighter(){state.selected=document.getElementById('fighterSelect').value;newBattle(false);save()}
+function updateBattle(){
+ const c=get(state.selected);document.getElementById('playerEmoji').innerHTML=`<img class="avatar-img" src="portraits/${c.id}.svg" alt="Portrait de ${c.name}">`;document.getElementById('playerName').textContent=c.name;
+ document.getElementById('enemyEmoji').innerHTML=`<img class="avatar-img" src="portraits/${enemy.id}.svg" alt="Portrait de ${enemy.name}">`;document.getElementById('enemyName').textContent=enemy.name;
+ document.getElementById('playerHpText').textContent=Math.max(0,pHP)+' / '+c.hp+' PV';document.getElementById('enemyHpText').textContent=Math.max(0,eHP)+' / '+enemy.hp+' PV';
+ document.getElementById('playerHp').style.width=Math.max(0,pHP/c.hp*100)+'%';document.getElementById('enemyHp').style.width=Math.max(0,eHP/enemy.hp*100)+'%';
+ document.getElementById('fatigueText').textContent=fatigue+' / 100';
+ document.getElementById('fatigueBar').style.width=fatigue+'%';
+ document.getElementById('fatigueHint').textContent=fatigue>=100?'Épuisé ! Tu dois te reposer avant de pouvoir attaquer.':fatigue>=70?'Tu es très fatigué : privilégie une attaque moins coûteuse ou repose-toi.':'Chaque attaque augmente ta fatigue. Les attaques puissantes en consomment davantage.';
+ document.getElementById('attacks').innerHTML=c.attacks.map((a,i)=>{const cost=fatigueCost(a[1]);return `<button class="attack" ${pHP<=0||eHP<=0||fatigue+cost>100?'disabled':''} onclick="attack(${i})">${a[0]}<br><small>${a[1]} dégâts · ${cost} fatigue</small></button>`}).join('');
+ document.getElementById('restBtn').disabled=pHP<=0||eHP<=0||fatigue===0;
+}
+function newBattle(log=true){const c=get(state.selected);pHP=c.hp;eHP=enemy.hp;fatigue=0;updateBattle();if(log)document.getElementById('battleLog').textContent='Un nouvel adversaire arrive : '+enemy.name+'. Ta fatigue est remise à zéro.'}
+function enemyTurn(){const dmg=Math.floor(10+Math.random()*13);pHP=Math.max(0,pHP-dmg);return enemy.name+' riposte et inflige '+dmg+' dégâts.'}
+function attack(i){
+ if(pHP<=0||eHP<=0)return;
+ const c=get(state.selected),a=c.attacks[i],cost=fatigueCost(a[1]);
+ if(fatigue+cost>100){document.getElementById('battleLog').textContent='Tu es trop fatigué pour cette attaque. Repose-toi !';return}
+ fatigue=Math.min(100,fatigue+cost);eHP=Math.max(0,eHP-a[1]);
+ let msg=c.name+' utilise '+a[0]+' : '+a[1]+' dégâts. Fatigue +'+cost+'.';
+ if(eHP>0){msg+=' '+enemyTurn()}else{state.wins++;state.coins+=500;state.xp=(state.xp||0)+25;if(state.xp>=100){state.xp-=100;state.level=(state.level||1)+1;msg+=' Niveau supérieur !';}msg+=' Victoire ! +500 Z et +25 XP.';save()}
+ document.getElementById('battleLog').textContent=msg;updateBattle()
+}
+function rest(){
+ if(pHP<=0||eHP<=0||fatigue===0)return;
+ const before=fatigue;fatigue=Math.max(0,fatigue-35);
+ const msg='Ton combattant reprend son souffle : '+(before-fatigue)+' points de fatigue récupérés.';
+ const reply=eHP>0?' '+enemyTurn():'';
+ document.getElementById('battleLog').textContent=msg+reply;updateBattle()
+}
+function buyBooster(cost){if(state.coins<cost){alert('Pas assez de Zénis.');return}state.coins-=cost;const pool=roster.filter(c=>!state.owned.includes(c.id)&&c.id!=='beerus'&&c.id!=='whis');if(!pool.length){alert('Tu possèdes déjà toutes les cartes disponibles dans ce prototype.');state.coins+=cost;return}const c=pool[Math.floor(Math.random()*pool.length)];state.owned.push(c.id);alert('Nouvelle carte obtenue : '+c.name+' !');save()}
+function resetGame(){if(confirm('Réinitialiser la partie de test ?')){state={owned:starterIds.slice(),coins:1000,xp:0,level:1,wins:0,selected:'goku'};save();newBattle()}}
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id||(['summon','teams','ranking','profile'].includes(id)&&b.dataset.page==='menu')));if(id==='battle')updateBattle();window.scrollTo(0,0)}
+function openCard(id){const c=get(id);if(!c)return;document.getElementById('modalPortrait').src='portraits/'+c.id+'.svg';document.getElementById('modalName').textContent=c.name;document.getElementById('modalRarity').textContent=c.rarity.toUpperCase();document.getElementById('modalStats').textContent=c.hp+' PV · Puissance '+c.power;document.getElementById('modalAttacks').innerHTML='<b>4 attaques :</b><br>'+c.attacks.map(a=>'• '+a[0]+' — '+a[1]+' dégâts').join('<br>');document.getElementById('cardModal').classList.add('open')}
+function closeCard(){document.getElementById('cardModal').classList.remove('open')}
+function createTeam(){const n=document.getElementById('teamName').value.trim();const level=state.level||1;const el=document.getElementById('teamMessage');if(level<10){el.textContent='Création verrouillée : il faut atteindre le niveau 10.';return}if(n.length<3){el.textContent='Choisis un nom de 3 caractères minimum.';return}state.team=n;save();el.textContent='Équipe « '+n+' » créée (simulation locale).'}
+function joinTeam(n){state.team=n;save();document.getElementById('joinedTeam').textContent='Tu as rejoint « '+n+' » dans cette simulation.';}
+render();newBattle(false);
+</script>
+</body></html>
